@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misty Events: balloon decorators in Thane West</title>
+  <meta name="description" content="Design your balloon decoration in 3D, then send it to Misty Events in Thane West on WhatsApp. Birthdays, baby showers, haldi, naming days, anniversaries and shop openings.">
+  <meta name="theme-color" content="#CBDDE8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Misty Events: balloon decorators in Thane West">
+  <meta property="og:description" content="Pick a shape, choose your colours, add a name. Then send us the design on WhatsApp.">
+  <meta property="og:image" content="images/share.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#occasions">Skip to occasions</a>
+  <p class="preview" id="preview" hidden>Design preview made for Misty Events. Not yet the official website.</p>
+
+  <header class="top">
+    <a class="brand" href="#studio" data-text="name">Misty Events</a>
+    <nav aria-label="Main">
+      <a href="#occasions">Occasions</a>
+      <a href="#booking">Book a date</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn small" data-wa="hello" href="#booking" target="_blank" rel="noopener">WhatsApp us</a>
+  </header>
+
+  <main>
+    <section class="studio" id="studio" aria-labelledby="title">
+      <div class="stage" id="stage" role="img" aria-label="3D view of your balloon setup">
+        <img src="images/birthday.webp" alt="" id="fallback" hidden>
+      </div>
+      <div class="desk">
+        <h1 id="title">Design your balloons. We bring them to life.</h1>
+        <form class="controls" id="controls">
+          <fieldset>
+            <legend>Shape</legend>
+            <div class="shapes">
+              <label><input type="radio" name="shape" value="arch" checked><span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M5 26V15a11 11 0 0 1 22 0v11"/></svg>Full arch</span></label>
+              <label><input type="radio" name="shape" value="half"><span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M6 26C2 10 12 3 27 9"/></svg>Half arch</span></label>
+              <label><input type="radio" name="shape" value="ring"><span><svg viewBox="0 0 32 28" aria-hidden="true"><circle cx="16" cy="14" r="10.5"/></svg>Ring</span></label>
+              <label><input type="radio" name="shape" value="columns"><span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M7 26V6M25 26V6"/></svg>Columns</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Colours: <span id="paletteName"></span></legend>
+            <div class="swatches" id="swatches"></div>
+          </fieldset>
+          <div class="pair">
+            <label class="field">Words on the board
+              <input id="sign" type="text" maxlength="24" value="Aarav turns one" autocomplete="off">
+            </label>
+            <label class="field">Fullness
+              <input id="fullness" type="range" min="0" max="100" step="5" value="85">
+            </label>
+          </div>
+          <div class="actions">
+            <a class="btn" id="sendDesign" href="#booking" target="_blank" rel="noopener">Send this design on WhatsApp</a>
+            <button class="btn plain" type="button" id="savePicture">Save picture</button>
+          </div>
+        </form>
+      </div>
+      <p class="hint" id="hint">Tap a balloon to pop it</p>
+    </section>
+
+    <section class="occasions" id="occasions" aria-labelledby="occ-title">
+      <div class="wrap head">
+        <h2 id="occ-title">What are you celebrating?</h2>
+        <p>Open one to see an idea, then load it into the studio above and make it yours.</p>
+      </div>
+      <div class="fan" id="fan"></div>
+    </section>
+
+    <section class="steps wrap" aria-labelledby="steps-title">
+      <h2 id="steps-title">From this page to your living room</h2>
+      <ol>
+        <li><h3>Send your design</h3><p>Tell us the date and the area. A photo of the wall or doorway helps us judge the size.</p></li>
+        <li><h3>Agree the details</h3><p>We confirm the colours, the size and the price with you on WhatsApp before anything is booked.</p></li>
+        <li><h3>We set it up</h3><p>Our team comes to your venue, builds the balloons in place and has it ready before your guests arrive.</p></li>
+      </ol>
+    </section>
+
+    <section class="reviews wrap" id="reviews" aria-labelledby="rev-title" hidden>
+      <h2 id="rev-title">What customers say</h2>
+      <div id="reviewList"></div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="book-title">
+      <div class="wrap grid">
+        <form id="booking-form">
+          <h2 id="book-title">Check your date</h2>
+          <p class="lead">Fill in what you know. Your message writes itself, along with the design you made.</p>
+          <label class="field">Your name <input name="name" type="text" autocomplete="name"></label>
+          <div class="pair">
+            <label class="field">Occasion <select name="occasion" id="occasionSelect"></select></label>
+            <label class="field">Date <input name="date" type="date"></label>
+          </div>
+          <div class="pair">
+            <label class="field">Area <input name="area" type="text" placeholder="Majiwada"></label>
+            <label class="field">Venue
+              <select name="venue"><option>Home</option><option>Hall or banquet</option><option>Restaurant</option><option>Shop or office</option><option>School</option></select>
+            </label>
+          </div>
+          <label class="field">Anything else <textarea name="notes" rows="2" placeholder="Ceiling height, theme, time guests arrive"></textarea></label>
+        </form>
+        <div class="phone">
+          <p class="phone-top">Message to <span data-text="name">Misty Events</span></p>
+          <div class="bubble" id="bubble" aria-live="off"></div>
+          <a class="btn wide" id="sendBooking" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <p class="note">This opens WhatsApp with the message ready. Nothing is sent until you press send there.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Good to know</h2>
+      <div>
+        <details open><summary>Will it look exactly like the picture?</summary><p>The studio shows the shape, colours and balance. Every setup is built by hand, so the balloons fall a little differently each time, and shades depend on what is in stock. We confirm both with you first.</p></details>
+        <details><summary>How long do the balloons stay fresh?</summary><p>Air-filled balloons indoors, away from sun and heat, usually look good through the next day. Outdoors in direct sun they turn cloudy and can burst within hours, so shade matters.</p></details>
+        <details><summary>What should I send with my enquiry?</summary><p>Your date, area, the time guests arrive, and a photo of the spot you want decorated. If you know the wall width or ceiling height, add that too.</p></details>
+        <details><summary>Can I change the design after sending it?</summary><p>Yes. Send a new one from the studio, or just tell us what to change on WhatsApp. Earlier is better, so we can arrange the right colours.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p class="big">Your party has a date. Give it some air.</p>
+      <div class="contact">
+        <p id="address"></p>
+        <p id="hours" hidden></p>
+        <ul>
+          <li><a data-wa="hello" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li hidden><a id="callLink" href="#">Call</a></li>
+          <li hidden><a id="mailLink" href="#">Email</a></li>
+          <li hidden><a id="instaLink" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/three.bundle.js" defer></script>
+  <script src="js/stage.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
